@@ -1,19 +1,22 @@
 import { useState, useEffect, useCallback } from "react";
-import { 
-  Lock, 
-  RotateCw, 
-  Copy, 
-  Check, 
-  Eye, 
-  EyeOff, 
-  Sun, 
-  Moon, 
-  Info, 
-  ShieldCheck, 
-  Sparkles, 
-  BookOpen, 
-  Sliders, 
-  Download 
+import {
+  Lock,
+  RotateCw,
+  Copy,
+  Check,
+  Eye,
+  EyeOff,
+  Sun,
+  Moon,
+  Info,
+  ShieldCheck,
+  Sparkles,
+  BookOpen,
+  Sliders,
+  Download,
+  ExternalLink,
+  Send,
+  ShieldAlert
 } from "lucide-react";
 import { 
   generateComplexPassword, 
@@ -667,6 +670,66 @@ export default function App() {
           </section>
         </div>
       </main>
+
+      {/* SECCIÓN: ENVÍO SEGURO DE CONTRASEÑA */}
+      <section className="max-w-6xl mx-auto mt-10">
+        <div className="rounded-2xl border border-[#9B4A39]/10 bg-[#FAF7F2] dark:border-white/10 dark:bg-[#252525] p-6 flex flex-col md:flex-row items-start gap-6 transition-colors duration-300">
+
+          {/* Columna izquierda: enlace CTA */}
+          <div className="flex flex-col items-start gap-4 shrink-0">
+            <div className="flex items-center gap-2">
+              <Send className="h-5 w-5 text-[#9B4A39] dark:text-[#e5ac9f]" />
+              <h2 className="font-serif text-lg font-bold text-[#2C2A29] dark:text-[#EFECE6]">
+                Enviar contraseña de forma segura
+              </h2>
+            </div>
+            <p className="text-xs text-[#2C2A29]/60 dark:text-[#EFECE6]/60 leading-relaxed max-w-xs">
+              Crea un enlace de un solo uso para compartir tu contraseña sin exponerla por email o mensajería.
+            </p>
+            <a
+              href="https://onetimesecret.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#9B4A39] hover:bg-[#833D2F] text-white rounded-xl font-semibold text-sm uppercase tracking-wider transition-all active:scale-[0.98] shadow-xs hover:shadow-md"
+            >
+              <ExternalLink className="h-4 w-4" />
+              Crear enlace en OneTimeSecret
+            </a>
+          </div>
+
+          {/* Divisor vertical */}
+          <div className="hidden md:block w-px self-stretch bg-[#9B4A39]/10 dark:bg-white/10" />
+
+          {/* Columna derecha: caja informativa */}
+          <div className="flex-1 space-y-3">
+            <div className="flex items-center gap-2 mb-1">
+              <ShieldAlert className="h-4 w-4 text-[#9B4A39] dark:text-[#e5ac9f]" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#9B4A39] dark:text-[#e5ac9f]">
+                ¿Qué es OneTimeSecret?
+              </span>
+            </div>
+            <ul className="space-y-2 text-xs text-[#2C2A29]/75 dark:text-[#EFECE6]/70 leading-relaxed">
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-[#9B4A39] dark:text-[#e5ac9f] font-bold shrink-0">→</span>
+                <span>Pega tu contraseña y obtén un <strong>enlace cifrado de un único acceso</strong>: en cuanto el destinatario lo abre, el secreto se destruye automáticamente.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-[#9B4A39] dark:text-[#e5ac9f] font-bold shrink-0">→</span>
+                <span>Evita que la contraseña quede expuesta en el historial de email, chat o logs del servidor.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-[#9B4A39] dark:text-[#e5ac9f] font-bold shrink-0">→</span>
+                <span>Puedes configurar un <strong>tiempo de expiración</strong> (ej. 1 hora, 1 día) y una frase de paso adicional para mayor seguridad.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-[#9B4A39] dark:text-[#e5ac9f] font-bold shrink-0">→</span>
+                <span>Servicio gratuito, sin registro necesario y con opción de <strong>autoalojamiento open-source</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
 
       {/* FOOTER GENERAL */}
       <footer className="max-w-6xl mx-auto mt-12 pt-6 border-t border-[#9B4A39]/10 dark:border-white/10 text-center text-xs text-[#2C2A29]/50 dark:text-[#EFECE6]/50 space-y-2 pb-8">
