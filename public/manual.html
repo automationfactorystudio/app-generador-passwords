@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Uso — Generador de Contraseñas</title>
+<style>
+  :root{
+    --bg:#f6efe8;
+    --card:#ffffff;
+    --terracota:#a8462f;
+    --terracota-dark:#8a3823;
+    --terracota-light:#f1e0d8;
+    --text:#3a2e28;
+    --muted:#7a6a60;
+    --border:#e6d7cb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  .wrap{max-width:800px;margin:0 auto;padding:0 24px 60px;}
+  header.hero{
+    background:linear-gradient(135deg,var(--terracota) 0%,var(--terracota-dark) 100%);
+    color:#fff;
+    padding:56px 24px 44px;
+    text-align:center;
+    border-radius:0 0 32px 32px;
+    margin-bottom:40px;
+  }
+  header.hero .badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.18);
+    padding:6px 16px;
+    border-radius:999px;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  header.hero h1{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:38px;
+    margin:0 0 12px;
+  }
+  header.hero p{
+    font-size:16px;
+    opacity:0.92;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .lock-icon{
+    width:56px;height:56px;
+    margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.15);
+    border-radius:16px;
+    font-size:28px;
+  }
+  h2{
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--terracota-dark);
+    font-size:24px;
+    margin:48px 0 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2 .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;height:34px;
+    background:var(--terracota);
+    color:#fff;
+    border-radius:50%;
+    font-size:16px;
+    font-family:-apple-system,sans-serif;
+    flex-shrink:0;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 26px;
+    margin-bottom:16px;
+    box-shadow:0 2px 8px rgba(168,70,47,0.05);
+  }
+  .card h3{
+    margin:0 0 8px;
+    color:var(--terracota-dark);
+    font-size:17px;
+  }
+  .card p{margin:0 0 6px;color:var(--text);}
+  .card p.muted{color:var(--muted);font-size:14px;}
+  .grid3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  @media (max-width:640px){.grid3{grid-template-columns:1fr;}}
+  .pill-tab{
+    display:inline-block;
+    background:var(--terracota-light);
+    color:var(--terracota-dark);
+    font-weight:600;
+    font-size:13px;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .example{
+    font-family:"Courier New",monospace;
+    background:#faf5f0;
+    border:1px dashed var(--border);
+    border-radius:10px;
+    padding:10px 14px;
+    color:var(--terracota-dark);
+    font-size:15px;
+    margin-top:8px;
+  }
+  ul.checklist{list-style:none;padding:0;margin:0;}
+  ul.checklist li{
+    padding:8px 0 8px 30px;
+    position:relative;
+    border-bottom:1px solid var(--border);
+  }
+  ul.checklist li:last-child{border-bottom:none;}
+  ul.checklist li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    top:8px;
+    color:var(--terracota);
+    font-weight:bold;
+    background:var(--terracota-light);
+    width:20px;height:20px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+  }
+  .warning{
+    background:#fdf1ec;
+    border-left:4px solid var(--terracota);
+    border-radius:8px;
+    padding:16px 20px;
+    margin:16px 0;
+  }
+  .warning strong{color:var(--terracota-dark);}
+  .strength-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    font-size:14px;
+  }
+  .strength-table th,.strength-table td{
+    text-align:left;
+    padding:10px 12px;
+    border-bottom:1px solid var(--border);
+  }
+  .strength-table th{color:var(--terracota-dark);}
+  .dot{
+    display:inline-block;
+    width:10px;height:10px;
+    border-radius:50%;
+    margin-right:8px;
+  }
+  footer{
+    margin-top:56px;
+    text-align:center;
+    padding:32px 24px;
+    background:var(--terracota-light);
+    border-radius:20px;
+  }
+  footer p{margin:4px 0;color:var(--terracota-dark);}
+  footer a{color:var(--terracota-dark);font-weight:600;text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  .step{
+    display:flex;
+    gap:14px;
+    margin-bottom:14px;
+    align-items:flex-start;
+  }
+  .step .n{
+    flex-shrink:0;
+    width:28px;height:28px;
+    background:var(--terracota);
+    color:#fff;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:bold;
+  }
+  .toc{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+  }
+  .toc a{
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+    text-decoration:none;
+    font-size:13px;
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.3);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lock-icon">🔐</div>
+  <div class="badge">Manual de uso</div>
+  <h1>Generador de Contraseñas</h1>
+  <p>Crea claves seguras, privadas y sin conexión — directamente desde tu navegador o como app instalable.</p>
+  <div class="toc">
+    <a href="#que-es">Qué es</a>
+    <a href="#modos">Modos</a>
+    <a href="#ajustes">Ajustes</a>
+    <a href="#resultado">Resultado</a>
+    <a href="#instalar">Instalar app</a>
+    <a href="#seguridad">Seguridad</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2 id="que-es"><span class="num">1</span>¿Qué es esta app?</h2>
+  <div class="card">
+    <p>Es un generador de contraseñas que funciona <strong>100% en tu dispositivo</strong>: no envía nada a internet ni guarda tus claves en ningún servidor. Puedes usarlo directamente desde el navegador, descargarlo como archivo único para llevarlo contigo, o instalarlo como una app que funciona sin conexión (offline).</p>
+    <p class="muted">Ideal para crear contraseñas de bancos, redes sociales, correos o cualquier cuenta que quieras proteger de verdad.</p>
+  </div>
+
+  <h2 id="modos"><span class="num">2</span>Elige el tipo de contraseña</h2>
+  <p>En la parte superior encontrarás tres pestañas. Cada una genera un estilo distinto de clave según lo que necesites:</p>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="pill-tab">Compleja</span>
+      <h3>Máxima seguridad</h3>
+      <p class="muted">Combina mayúsculas, minúsculas, números y símbolos al azar. La opción más segura para cuentas importantes.</p>
+      <div class="example">+S*Tho^DLtAFdDZ4</div>
+    </div>
+    <div class="card">
+      <span class="pill-tab">Frase</span>
+      <h3>Fácil de recordar</h3>
+      <p class="muted">Une varias palabras con un símbolo separador. Muy segura y mucho más fácil de memorizar o dictar.</p>
+      <div class="example">Halcon-Abedul-Verano-Aliento</div>
+    </div>
+    <div class="card">
+      <span class="pill-tab">Pronunciable</span>
+      <h3>Fácil de decir/escribir</h3>
+      <p class="muted">Crea una palabra inventada que suena natural en español, útil cuando tienes que teclearla o dictarla en persona.</p>
+      <div class="example">tofilan​daren</div>
+    </div>
+  </div>
+
+  <h2 id="ajustes"><span class="num">3</span>Ajusta la contraseña a tu gusto</h2>
+  <p>Dentro de «Ajustes de Estructuración» puedes personalizar cada modo:</p>
+
+  <div class="card">
+    <h3>🔧 Modo Compleja</h3>
+    <ul class="checklist">
+      <li><strong>Longitud total:</strong> mueve el deslizador para elegir cuántos caracteres tendrá la clave (a más longitud, más seguridad).</li>
+      <li><strong>Mayúsculas, minúsculas, números y símbolos:</strong> activa o desactiva cada tipo de carácter según lo que te pida la web o servicio donde vayas a usarla.</li>
+      <li><strong>Evitar similares:</strong> elimina caracteres que se confunden fácilmente (1, l, I, 0, o, O), muy útil si vas a escribir la clave a mano o dictarla.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🔧 Modo Frase</h3>
+    <ul class="checklist">
+      <li><strong>Número de palabras:</strong> cuantas más palabras, más segura y más larga será la frase.</li>
+      <li><strong>Delimitador personalizado:</strong> elige el símbolo que separa las palabras (guion, punto, guion bajo o barra).</li>
+      <li><strong>Mayúscula inicial en palabras:</strong> pon en mayúscula la primera letra de cada palabra para que sea más legible.</li>
+      <li><strong>Integrar código de validación final:</strong> añade un número y un símbolo al final, útil si el sitio web exige que la contraseña tenga sí o sí un número y un símbolo.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🔧 Modo Pronunciable</h3>
+    <ul class="checklist">
+      <li><strong>Longitud del vocablo fonético:</strong> define cuántas letras tendrá la palabra inventada generada.</li>
+    </ul>
+  </div>
+
+  <h2 id="resultado"><span class="num">4</span>Genera y copia tu contraseña</h2>
+  <div class="step">
+    <div class="n">1</div>
+    <p>Ajusta las opciones que quieras en «Ajustes de Estructuración». La contraseña se genera automáticamente en el recuadro <strong>«Resultado Generado»</strong>.</p>
+  </div>
+  <div class="step">
+    <div class="n">2</div>
+    <p>Si quieres otra opción distinta con los mismos ajustes, pulsa el icono de <strong>refrescar (↻)</strong> junto al resultado.</p>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <p>Pulsa <strong>«Ocultar»</strong> si alguien puede estar mirando tu pantalla y quieres tapar la clave.</p>
+  </div>
+  <div class="step">
+    <div class="n">4</div>
+    <p>Cuando estés conforme, pulsa <strong>«COPIAR CLAVE»</strong> y pégala directamente en tu gestor de contraseñas o en el formulario donde la necesites.</p>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>📊 ¿Qué significa «Fortaleza» y «Eficacia / Entropía»?</h3>
+    <p class="muted">Indican lo difícil que sería para un atacante adivinar tu contraseña. Cuantos más "bits" de entropía, más segura es.</p>
+    <table class="strength-table">
+      <tr><th>Nivel</th><th>Qué significa</th></tr>
+      <tr><td><span class="dot" style="background:#c0392b;"></span>Crítica / Débil</td><td>Fácil de adivinar. Añade más caracteres o palabras.</td></tr>
+      <tr><td><span class="dot" style="background:#e67e22;"></span>Aceptable</td><td>Sirve para cuentas de poca importancia.</td></tr>
+      <tr><td><span class="dot" style="background:#a8462f;"></span>Inquebrantable</td><td>Nivel recomendado para cuentas importantes (bancos, correo, redes).</td></tr>
+    </table>
+  </div>
+
+  <h2 id="instalar"><span class="num">5</span>Descargar o instalar la app</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>⬇️ Descargar App Portable (.html)</h3>
+      <p class="muted">Descarga un único archivo que puedes guardar en tu PC, USB o enviar por correo. Ábrelo con doble clic y funciona sin instalar nada ni necesitar internet.</p>
+    </div>
+    <div class="card">
+      <h3>📲 PWA Offline</h3>
+      <p class="muted">Instala la app en tu móvil u ordenador como si fuera una app nativa, con icono propio, para usarla sin conexión en cualquier momento.</p>
+    </div>
+    <div class="card">
+      <h3>🌗 Modo claro / oscuro</h3>
+      <p class="muted">Pulsa el icono de la luna para cambiar entre tema claro y oscuro, según prefieras.</p>
+    </div>
+  </div>
+
+  <h2 id="seguridad"><span class="num">6</span>Consejos de seguridad</h2>
+  <div class="warning">
+    <strong>⚠️ Importante:</strong> esta app <strong>no guarda ni recuerda</strong> las contraseñas que generas, por tu propia seguridad. Guarda siempre la clave generada en un gestor de contraseñas de confianza (como Bitwarden, 1Password o el gestor de tu navegador) antes de cerrar la ventana, ya que no podrás recuperarla después.
+  </div>
+  <ul class="checklist">
+    <li>Usa una contraseña distinta para cada cuenta importante.</li>
+    <li>Para cuentas críticas (banco, correo principal), usa el modo <strong>Compleja</strong> con 16+ caracteres.</li>
+    <li>El modo <strong>Frase</strong> es ideal si necesitas recordarla tú mismo/a sin apuntarla.</li>
+    <li>Nunca compartas tu contraseña por chat, email o redes sociales.</li>
+  </ul>
+
+</div>
+
+<footer>
+  <p><strong>¿Tienes dudas sobre cómo usar la app?</strong></p>
+  <p>Escríbenos a <a href="mailto:tinafactory.ia@gmail.com">tinafactory.ia@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
