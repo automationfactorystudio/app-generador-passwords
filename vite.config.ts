@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig(() => {
   return {
-    base: '/app-generador-passwords/',
+    base: '/',
 
     plugins: [react(), tailwindcss()],
 
