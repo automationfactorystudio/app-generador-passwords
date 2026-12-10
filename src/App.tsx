@@ -216,6 +216,18 @@ export default function App() {
             <span>Descargar App Portable (.html)</span>
           </button>
 
+          {/* Botón Manual de Uso */}
+          <a
+            href="https://crea-password.autostudio26.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#9B4A39]/5 border border-[#9B4A39]/15 hover:bg-[#9B4A39]/10 text-[#9B4A39] dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10 dark:text-[#EFECE6] transition-all text-xs font-semibold uppercase tracking-wider cursor-pointer"
+            title="Abrir el manual de uso en una pestaña nueva"
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>Manual de Uso</span>
+          </a>
+
           {/* Botón PWA */}
           <button
             onClick={() => setIsPwaDialogOpen(true)}
