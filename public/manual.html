@@ -25,6 +25,7 @@
   }
   .wrap{max-width:800px;margin:0 auto;padding:0 24px 60px;}
   header.hero{
+    position:relative;
     background:linear-gradient(135deg,var(--terracota) 0%,var(--terracota-dark) 100%);
     color:#fff;
     padding:56px 24px 44px;
@@ -211,11 +212,32 @@
     border-radius:999px;
     border:1px solid rgba(255,255,255,0.3);
   }
+  .back-link{
+    position:absolute;
+    top:20px;
+    left:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(255,255,255,0.95);
+    color:var(--terracota-dark);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    padding:8px 16px;
+    border-radius:999px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.12);
+  }
+  .back-link:hover{background:#fff;}
+  @media (max-width:640px){
+    .back-link{position:static;display:inline-flex;margin-bottom:16px;}
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <a class="back-link" href="/">← Volver a la App</a>
   <div class="lock-icon">🔐</div>
   <div class="badge">Manual de uso</div>
   <h1>Generador de Contraseñas</h1>
